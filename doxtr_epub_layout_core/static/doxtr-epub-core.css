@@ -1,0 +1,587 @@
+/* doxtr-epub-layout-core base EPUB3 stylesheet */
+
+html,
+body {
+  background-color: #FFFFFF;
+  background-color: var(--dd-bg, #FFFFFF);
+  color: #0F172A;
+  color: var(--dd-text, #0F172A);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: var(--dd-font-sans, system-ui, -apple-system, 'Segoe UI', sans-serif);
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+
+div.body {
+  background-color: transparent;
+  color: #0F172A;
+  color: var(--dd-text, #0F172A);
+  max-width: 100%;
+  padding: 0.75rem 1rem;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--dd-font-heading, var(--dd-font-sans, sans-serif));
+  color: #183060;
+  color: var(--dd-primary, #183060);
+  line-height: 1.25;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+h1 {
+  font-size: 1.75em;
+  border-bottom: 2px solid #1E3A8A;
+  border-bottom: 2px solid var(--dd-accent, #1E3A8A);
+  padding-bottom: 0.25em;
+  margin-top: 0.5em;
+}
+
+h2 {
+  font-size: 1.38em;
+  color: #1E3A8A;
+  color: var(--dd-secondary, #1E3A8A);
+  border-bottom: 1px solid #CBD5E1;
+  border-bottom: 1px solid var(--dd-border, #CBD5E1);
+  padding-bottom: 0.15em;
+}
+
+a {
+  color: #183060;
+  color: var(--dd-link, var(--dd-secondary, #183060));
+  text-decoration: underline;
+}
+
+p, li, dd, td, th {
+  color: #0F172A;
+  color: var(--dd-text, #0F172A);
+}
+
+code, kbd, samp, pre, tt {
+  font-family: var(--dd-font-mono, ui-monospace, 'Cascadia Mono', monospace);
+}
+
+code.literal,
+:not(pre) > code {
+  font-size: 0.88em;
+  background-color: #F1F5F9;
+  background-color: var(--dd-surface-alt, var(--dd-surface, #F1F5F9));
+  color: #0F172A;
+  color: var(--dd-code-fg, var(--dd-text, #0F172A));
+  -webkit-text-fill-color: currentColor;
+  border: 1px solid #CBD5E1;
+  border: 1px solid var(--dd-border, #CBD5E1);
+  border-radius: 3px;
+  padding: 0.08em 0.32em;
+}
+
+span.pre,
+code span.pre,
+code.literal span.pre {
+  background: transparent;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  color: inherit;
+  -webkit-text-fill-color: inherit;
+}
+
+a code,
+a code.literal {
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+}
+
+pre code,
+pre code.literal,
+div.highlight code,
+div.highlight code.literal,
+h1 code,
+h1 code.literal,
+h2 code,
+h2 code.literal,
+h3 code,
+h3 code.literal,
+h4 code,
+h4 code.literal,
+h5 code,
+h5 code.literal,
+h6 code,
+h6 code.literal,
+table thead th code,
+table thead th code.literal,
+div.code-block-caption code,
+div.code-block-caption code.literal {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+  font-size: 0.92em;
+}
+
+pre code,
+pre code.literal,
+div.highlight code,
+div.highlight code.literal {
+  font-size: inherit;
+}
+
+table td code.literal span.pre {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+div.highlight,
+pre {
+  background-color: #F8FAFC;
+  background-color: var(--dd-code-bg, var(--dd-surface, #F8FAFC));
+  color: #0F172A;
+  color: var(--dd-code-fg, var(--dd-text, #0F172A));
+  border: 1px solid #CBD5E1;
+  border: 1px solid var(--dd-border, #CBD5E1);
+  border-radius: 4px;
+  padding: 0.65em 0.8em;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+div.highlight pre {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+div.admonition,
+div.seealso,
+aside.sidebar {
+  background-color: #F8FAFC;
+  background-color: var(--dd-surface, #F8FAFC);
+  color: #0F172A;
+  color: var(--dd-text, #0F172A);
+  border: 1px solid #CBD5E1;
+  border: 1px solid var(--dd-border, #CBD5E1);
+  border-left: 4px solid #183060;
+  border-left: 4px solid var(--dd-primary, #183060);
+  border-radius: 4px;
+  padding: 0.6em 0.9em;
+  margin: 1em 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+div.admonition p.admonition-title {
+  color: #183060;
+  color: var(--dd-primary, #183060);
+  font-weight: bold;
+  margin: 0 0 0.35em 0;
+}
+
+div.admonition.note {
+  border-left-color: var(--dd-info, #1E3A8A);
+}
+div.admonition.note p.admonition-title {
+  color: var(--dd-info, #1E3A8A);
+}
+
+div.admonition.tip,
+div.admonition.hint {
+  border-left-color: var(--dd-success, #15803D);
+}
+div.admonition.tip p.admonition-title,
+div.admonition.hint p.admonition-title {
+  color: var(--dd-success, #15803D);
+}
+
+div.admonition.warning,
+div.admonition.caution,
+div.admonition.attention {
+  border-left-color: var(--dd-warning, #B45309);
+}
+div.admonition.warning p.admonition-title,
+div.admonition.caution p.admonition-title,
+div.admonition.attention p.admonition-title {
+  color: var(--dd-warning, #B45309);
+}
+
+div.admonition.danger,
+div.admonition.error {
+  border-left-color: var(--dd-danger, #B91C1C);
+}
+div.admonition.danger p.admonition-title,
+div.admonition.error p.admonition-title {
+  color: var(--dd-danger, #B91C1C);
+}
+
+/* Apple-Books-proof EPUB tables across docutils, doto, secops, and sphinx-needs */
+table.docutils,
+table.doto-table,
+table.doto-archive-table,
+table.doxtr-secops-summary-table,
+table.NEEDS_TABLE,
+table.NEEDS_DATATABLES {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0 0.35em 0;
+  font-size: 0.88em;
+}
+
+table.docutils th,
+table.docutils td,
+table.doto-table th,
+table.doto-table td,
+table.doto-archive-table th,
+table.doto-archive-table td,
+table.doxtr-secops-summary-table th,
+table.doxtr-secops-summary-table td,
+table.NEEDS_TABLE th,
+table.NEEDS_TABLE td,
+table.NEEDS_DATATABLES th,
+table.NEEDS_DATATABLES td {
+  border: 1px solid #CBD5E1;
+  border: 1px solid var(--dd-border, #CBD5E1);
+  padding: 0.42em 0.55em;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+table.docutils thead th,
+table.doto-table thead th,
+table.doto-archive-table thead th,
+table.doxtr-secops-summary-table thead th,
+table.NEEDS_TABLE thead th,
+table.NEEDS_DATATABLES thead th {
+  background-color: #EEF2F7;
+  background-color: var(--dd-surface-alt, #EEF2F7);
+  color: #183060;
+  color: var(--dd-primary, #183060);
+  -webkit-text-fill-color: #183060;
+  -webkit-text-fill-color: var(--dd-primary, #183060);
+  font-weight: 700;
+  border-top: 2px solid #183060;
+  border-top: 2px solid var(--dd-primary, #183060);
+  border-bottom: 2px solid #183060;
+  border-bottom: 2px solid var(--dd-primary, #183060);
+}
+
+table.docutils thead th p,
+table.docutils thead th a,
+table.docutils thead th span,
+table.docutils thead th strong,
+table.docutils thead th em,
+table.docutils thead th code,
+table.doto-table thead th p,
+table.doto-table thead th a,
+table.doto-table thead th span,
+table.doto-archive-table thead th p,
+table.doto-archive-table thead th a,
+table.doxtr-secops-summary-table thead th p,
+table.doxtr-secops-summary-table thead th a,
+table.NEEDS_TABLE thead th p,
+table.NEEDS_TABLE thead th a,
+table.NEEDS_DATATABLES thead th p,
+table.NEEDS_DATATABLES thead th a {
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+  margin: 0;
+}
+
+table.docutils td p,
+table.doto-table td p,
+table.doto-archive-table td p,
+table.doxtr-secops-summary-table td p {
+  margin: 0;
+}
+
+.doxtr-epub-table-hint {
+  font-size: 0.72em;
+  font-style: italic;
+  color: #475569;
+  color: var(--dd-text-muted, #475569);
+  -webkit-text-fill-color: #475569;
+  -webkit-text-fill-color: var(--dd-text-muted, #475569);
+  margin: 0.25em 0 1.1em 0;
+  text-align: right;
+  page-break-before: avoid;
+  break-before: avoid;
+}
+
+/* EPUB-safe semantic cell tones */
+.doxtr-tone-ok,
+.doxtr-tone-success {
+  background-color: var(--dd-tint-success, #EBF7EF) !important;
+  color: var(--dd-text, #0F172A) !important;
+}
+
+.doxtr-tone-warn,
+.doxtr-tone-warning {
+  background-color: var(--dd-tint-warning, #FFF8E7) !important;
+  color: var(--dd-text, #0F172A) !important;
+}
+
+.doxtr-tone-err,
+.doxtr-tone-danger,
+.doxtr-tone-error {
+  background-color: var(--dd-tint-danger, #FDF0EF) !important;
+  color: var(--dd-text, #0F172A) !important;
+}
+
+.doxtr-tone-info {
+  background-color: var(--dd-tint-info, #EFF6FF) !important;
+  color: var(--dd-text, #0F172A) !important;
+}
+
+.doxtr-tone-muted {
+  background-color: var(--dd-surface-alt, #EEF2F7) !important;
+  color: var(--dd-text-muted, #475569) !important;
+}
+
+/* Explicit dark table header contrast (safe even if reader forces dark background) */
+body.doxtr-scheme-dark table.docutils thead th,
+body.doxtr-scheme-dark table.doto-table thead th,
+body.doxtr-scheme-dark table.doto-archive-table thead th,
+body.doxtr-scheme-dark table.doxtr-secops-summary-table thead th,
+body.doxtr-scheme-dark table.NEEDS_TABLE thead th,
+body.doxtr-scheme-dark table.NEEDS_DATATABLES thead th,
+body.dark table.docutils thead th,
+body.dark table.doto-table thead th,
+body.dark table.doto-archive-table thead th,
+body.dark table.doxtr-secops-summary-table thead th,
+body.dark table.NEEDS_TABLE thead th,
+body.dark table.NEEDS_DATATABLES thead th,
+html.dark table.docutils thead th,
+html.dark table.doto-table thead th,
+html.dark table.doto-archive-table thead th,
+html.dark table.doxtr-secops-summary-table thead th,
+html.dark table.NEEDS_TABLE thead th,
+html.dark table.NEEDS_DATATABLES thead th,
+html[data-theme="dark"] table.docutils thead th,
+html[data-theme="dark"] table.doto-table thead th,
+html[data-theme="dark"] table.doto-archive-table thead th,
+html[data-theme="dark"] table.doxtr-secops-summary-table thead th,
+html[data-theme="dark"] table.NEEDS_TABLE thead th,
+html[data-theme="dark"] table.NEEDS_DATATABLES thead th {
+  background-color: #1E293B;
+  background-color: var(--dd-surface-alt, #1E293B);
+  color: #F8FAFC;
+  color: var(--dd-text, #F8FAFC);
+  -webkit-text-fill-color: #F8FAFC;
+  -webkit-text-fill-color: var(--dd-text, #F8FAFC);
+  border-top-color: var(--dd-primary, #93C5FD);
+  border-bottom-color: var(--dd-primary, #93C5FD);
+}
+
+body.doxtr-scheme-dark code.literal,
+body.doxtr-scheme-dark :not(pre) > code,
+body.dark code.literal,
+body.dark :not(pre) > code,
+html.dark code.literal,
+html.dark :not(pre) > code,
+html[data-theme="dark"] code.literal,
+html[data-theme="dark"] :not(pre) > code {
+  background-color: #1E293B;
+  background-color: var(--dd-surface-alt, var(--dd-surface, #1E293B));
+  color: #F8FAFC;
+  color: var(--dd-code-fg, var(--dd-text, #F8FAFC));
+  -webkit-text-fill-color: currentColor;
+  border-color: #334155;
+  border-color: var(--dd-border, #334155);
+}
+
+body.doxtr-scheme-dark a code,
+body.doxtr-scheme-dark a code.literal,
+body.dark a code,
+body.dark a code.literal,
+html.dark a code,
+html.dark a code.literal,
+html[data-theme="dark"] a code,
+html[data-theme="dark"] a code.literal {
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+}
+
+@media (prefers-color-scheme: dark) {
+  body.doxtr-scheme-auto table.docutils thead th,
+  body.doxtr-scheme-auto table.doto-table thead th,
+  body.doxtr-scheme-auto table.doto-archive-table thead th,
+  body.doxtr-scheme-auto table.doxtr-secops-summary-table thead th,
+  body.doxtr-scheme-auto table.NEEDS_TABLE thead th,
+  body.doxtr-scheme-auto table.NEEDS_DATATABLES thead th {
+    background-color: #1E293B;
+    background-color: var(--dd-surface-alt, #1E293B);
+    color: #F8FAFC;
+    color: var(--dd-text, #F8FAFC);
+    -webkit-text-fill-color: #F8FAFC;
+    -webkit-text-fill-color: var(--dd-text, #F8FAFC);
+    border-top-color: var(--dd-primary, #93C5FD);
+    border-bottom-color: var(--dd-primary, #93C5FD);
+  }
+  body.doxtr-scheme-auto code.literal,
+  body.doxtr-scheme-auto :not(pre) > code {
+    background-color: #1E293B;
+    background-color: var(--dd-surface-alt, var(--dd-surface, #1E293B));
+    color: #F8FAFC;
+    color: var(--dd-code-fg, var(--dd-text, #F8FAFC));
+    -webkit-text-fill-color: currentColor;
+    border-color: #334155;
+    border-color: var(--dd-border, #334155);
+  }
+  body.doxtr-scheme-auto a code,
+  body.doxtr-scheme-auto a code.literal {
+    color: inherit;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto table.docutils thead th,
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto table.docutils thead th,
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto table.docutils thead th,
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto table.docutils thead th,
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto table.docutils thead th {
+  background-color: #1E293B;
+  background-color: var(--dd-surface-alt, #1E293B);
+  color: #F8FAFC;
+  color: var(--dd-text, #F8FAFC);
+  -webkit-text-fill-color: #F8FAFC;
+  -webkit-text-fill-color: var(--dd-text, #F8FAFC);
+  border-top-color: var(--dd-primary, #93C5FD);
+  border-bottom-color: var(--dd-primary, #93C5FD);
+}
+
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto code.literal,
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto :not(pre) > code,
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto code.literal,
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto :not(pre) > code,
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto code.literal,
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto :not(pre) > code,
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto code.literal,
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto :not(pre) > code,
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto code.literal,
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto :not(pre) > code {
+  background-color: #1E293B;
+  background-color: var(--dd-surface-alt, var(--dd-surface, #1E293B));
+  color: #F8FAFC;
+  color: var(--dd-code-fg, var(--dd-text, #F8FAFC));
+  -webkit-text-fill-color: currentColor;
+  border-color: #334155;
+  border-color: var(--dd-border, #334155);
+}
+
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto a code,
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto a code.literal,
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto a code,
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto a code.literal,
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto a code,
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto a code.literal,
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto a code,
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto a code.literal,
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto a code,
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto a code.literal {
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+}
+
+blockquote {
+  border-left: 3px solid #CBD5E1;
+  border-left: 3px solid var(--dd-border, #CBD5E1);
+  color: #475569;
+  color: var(--dd-text-muted, #475569);
+  margin: 0.9em 0;
+  padding: 0.25em 0 0.25em 0.9em;
+}
+
+img,
+svg,
+object[type="image/svg+xml"] {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Full-screen EPUB cover and Part divider pages */
+div.epub-cover {
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100vh;
+}
+
+div.epub-cover img,
+div.epub-cover svg.epub-cover-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.doxtr-epub-part-divider {
+  margin: -0.75rem -1rem 0.75rem -1rem;
+  padding: 0;
+  width: calc(100% + 2rem);
+  max-width: none;
+  height: 100vh;
+  min-height: 100vh;
+  max-height: 100vh;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  overflow: hidden;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  page-break-after: always;
+  break-after: page;
+}
+
+.doxtr-epub-part-divider svg.doxtr-epub-part-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+h1.doxtr-epub-part-heading-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+img.dox-part-hero,
+img.doxtr-epub-fullscreen-divider {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Built-in stylebox helpers */
+.doxtr-stylebox {
+  background-color: var(--dd-surface, #F8FAFC);
+  color: var(--dd-text, #0F172A);
+  border: 1px solid var(--dd-border, #CBD5E1);
+  border-left: 4px solid var(--dd-primary, #183060);
+  border-radius: 4px;
+  padding: 0.65em 0.9em;
+  margin: 1em 0;
+}
