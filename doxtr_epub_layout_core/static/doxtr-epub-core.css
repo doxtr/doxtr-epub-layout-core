@@ -53,7 +53,7 @@ a {
   text-decoration: underline;
 }
 
-p, li, dd, td, th {
+p, li, dd {
   color: #0F172A;
   color: var(--dd-text, #0F172A);
 }
@@ -134,6 +134,28 @@ div.highlight code.literal {
 table td code.literal span.pre {
   white-space: normal;
   overflow-wrap: anywhere;
+}
+
+/* Canvas-adaptive inline code inside tables (safe in light & dark stripped popups) */
+table td code.literal,
+table td code.docutils,
+table td :not(pre) > code,
+table th code.literal,
+table th code.docutils {
+  background-color: rgba(128, 140, 158, 0.14);
+  border: 1px solid rgba(128, 140, 158, 0.35);
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+}
+
+table thead th code,
+table thead th code.literal {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
 }
 
 div.highlight,
@@ -232,6 +254,32 @@ table.NEEDS_DATATABLES {
   width: 100%;
   margin: 1em 0 0.35em 0;
   font-size: 0.88em;
+  background-color: transparent;
+}
+
+/* Popup-safe base foreground/link inheritance when Apple Books strips html/body hooks */
+table,
+table td,
+table th,
+table td p,
+table th p,
+table td li,
+table th li,
+table td dd,
+table th dd {
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+}
+
+table td a,
+table td a:link,
+table td a:visited,
+table th a,
+table th a:link,
+table th a:visited {
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+  text-decoration: underline;
 }
 
 table.docutils th,
@@ -246,8 +294,7 @@ table.NEEDS_TABLE th,
 table.NEEDS_TABLE td,
 table.NEEDS_DATATABLES th,
 table.NEEDS_DATATABLES td {
-  border: 1px solid #CBD5E1;
-  border: 1px solid var(--dd-border, #CBD5E1);
+  border: 1px solid rgba(128, 140, 158, 0.32);
   padding: 0.42em 0.55em;
   text-align: left;
   vertical-align: top;
@@ -260,17 +307,32 @@ table.doto-archive-table thead th,
 table.doxtr-secops-summary-table thead th,
 table.NEEDS_TABLE thead th,
 table.NEEDS_DATATABLES thead th {
-  background-color: #EEF2F7;
-  background-color: var(--dd-surface-alt, #EEF2F7);
-  color: #183060;
-  color: var(--dd-primary, #183060);
-  -webkit-text-fill-color: #183060;
-  -webkit-text-fill-color: var(--dd-primary, #183060);
+  background-color: rgba(128, 140, 158, 0.10);
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
   font-weight: 700;
   border-top: 2px solid #183060;
   border-top: 2px solid var(--dd-primary, #183060);
   border-bottom: 2px solid #183060;
   border-bottom: 2px solid var(--dd-primary, #183060);
+}
+
+table.docutils tbody tr:nth-child(odd),
+table.doto-table tbody tr:nth-child(odd),
+table.doto-archive-table tbody tr:nth-child(odd),
+table.doxtr-secops-summary-table tbody tr:nth-child(odd),
+table.NEEDS_TABLE tbody tr:nth-child(odd),
+table.NEEDS_DATATABLES tbody tr:nth-child(odd) {
+  background-color: rgba(128, 140, 158, 0.05);
+}
+
+table.docutils tbody tr:nth-child(even),
+table.doto-table tbody tr:nth-child(even),
+table.doto-archive-table tbody tr:nth-child(even),
+table.doxtr-secops-summary-table tbody tr:nth-child(even),
+table.NEEDS_TABLE tbody tr:nth-child(even),
+table.NEEDS_DATATABLES tbody tr:nth-child(even) {
+  background-color: transparent;
 }
 
 table.docutils thead th p,
@@ -302,6 +364,43 @@ table.doxtr-secops-summary-table td p {
   margin: 0;
 }
 
+/* Reading-page themed table colors scoped under div.body (absent in Apple Books popups) */
+div.body table.docutils td,
+div.body table.docutils th,
+div.body table.doto-table td,
+div.body table.doto-table th,
+div.body table.doto-archive-table td,
+div.body table.doto-archive-table th,
+div.body table.doxtr-secops-summary-table td,
+div.body table.doxtr-secops-summary-table th,
+div.body table.NEEDS_TABLE td,
+div.body table.NEEDS_TABLE th,
+div.body table.NEEDS_DATATABLES td,
+div.body table.NEEDS_DATATABLES th {
+  color: #0F172A;
+  color: var(--dd-text, #0F172A);
+}
+
+div.body table td a,
+div.body table td a:link,
+div.body table td a:visited {
+  color: #183060;
+  color: var(--dd-link, var(--dd-secondary, #183060));
+  -webkit-text-fill-color: currentColor;
+}
+
+div.body table.docutils thead th,
+div.body table.doto-table thead th,
+div.body table.doto-archive-table thead th,
+div.body table.doxtr-secops-summary-table thead th,
+div.body table.NEEDS_TABLE thead th,
+div.body table.NEEDS_DATATABLES thead th {
+  color: #183060;
+  color: var(--dd-primary, #183060);
+  -webkit-text-fill-color: #183060;
+  -webkit-text-fill-color: var(--dd-primary, #183060);
+}
+
 .doxtr-epub-table-hint {
   font-size: 0.72em;
   font-style: italic;
@@ -315,63 +414,67 @@ table.doxtr-secops-summary-table td p {
   break-before: avoid;
 }
 
-/* EPUB-safe semantic cell tones */
+/* EPUB-safe canvas-adaptive semantic cell tones */
 .doxtr-tone-ok,
 .doxtr-tone-success {
-  background-color: var(--dd-tint-success, #EBF7EF) !important;
-  color: var(--dd-text, #0F172A) !important;
+  background-color: rgba(22, 163, 74, 0.14) !important;
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
 }
 
 .doxtr-tone-warn,
 .doxtr-tone-warning {
-  background-color: var(--dd-tint-warning, #FFF8E7) !important;
-  color: var(--dd-text, #0F172A) !important;
+  background-color: rgba(217, 119, 6, 0.15) !important;
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
 }
 
 .doxtr-tone-err,
 .doxtr-tone-danger,
 .doxtr-tone-error {
-  background-color: var(--dd-tint-danger, #FDF0EF) !important;
-  color: var(--dd-text, #0F172A) !important;
+  background-color: rgba(220, 38, 38, 0.14) !important;
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
 }
 
 .doxtr-tone-info {
-  background-color: var(--dd-tint-info, #EFF6FF) !important;
-  color: var(--dd-text, #0F172A) !important;
+  background-color: rgba(2, 132, 199, 0.14) !important;
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
 }
 
 .doxtr-tone-muted {
-  background-color: var(--dd-surface-alt, #EEF2F7) !important;
-  color: var(--dd-text-muted, #475569) !important;
+  background-color: rgba(128, 140, 158, 0.12) !important;
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
 }
 
-/* Explicit dark table header contrast (safe even if reader forces dark background) */
-body.doxtr-scheme-dark table.docutils thead th,
-body.doxtr-scheme-dark table.doto-table thead th,
-body.doxtr-scheme-dark table.doto-archive-table thead th,
-body.doxtr-scheme-dark table.doxtr-secops-summary-table thead th,
-body.doxtr-scheme-dark table.NEEDS_TABLE thead th,
-body.doxtr-scheme-dark table.NEEDS_DATATABLES thead th,
-body.dark table.docutils thead th,
-body.dark table.doto-table thead th,
-body.dark table.doto-archive-table thead th,
-body.dark table.doxtr-secops-summary-table thead th,
-body.dark table.NEEDS_TABLE thead th,
-body.dark table.NEEDS_DATATABLES thead th,
-html.dark table.docutils thead th,
-html.dark table.doto-table thead th,
-html.dark table.doto-archive-table thead th,
-html.dark table.doxtr-secops-summary-table thead th,
-html.dark table.NEEDS_TABLE thead th,
-html.dark table.NEEDS_DATATABLES thead th,
-html[data-theme="dark"] table.docutils thead th,
-html[data-theme="dark"] table.doto-table thead th,
-html[data-theme="dark"] table.doto-archive-table thead th,
-html[data-theme="dark"] table.doxtr-secops-summary-table thead th,
-html[data-theme="dark"] table.NEEDS_TABLE thead th,
-html[data-theme="dark"] table.NEEDS_DATATABLES thead th {
-  background-color: #1E293B;
-  background-color: var(--dd-surface-alt, #1E293B);
+/* Explicit dark table header contrast (scoped to div.body on reading pages) */
+body.doxtr-scheme-dark div.body table.docutils thead th,
+body.doxtr-scheme-dark div.body table.doto-table thead th,
+body.doxtr-scheme-dark div.body table.doto-archive-table thead th,
+body.doxtr-scheme-dark div.body table.doxtr-secops-summary-table thead th,
+body.doxtr-scheme-dark div.body table.NEEDS_TABLE thead th,
+body.doxtr-scheme-dark div.body table.NEEDS_DATATABLES thead th,
+body.dark div.body table.docutils thead th,
+body.dark div.body table.doto-table thead th,
+body.dark div.body table.doto-archive-table thead th,
+body.dark div.body table.doxtr-secops-summary-table thead th,
+body.dark div.body table.NEEDS_TABLE thead th,
+body.dark div.body table.NEEDS_DATATABLES thead th,
+html.dark div.body table.docutils thead th,
+html.dark div.body table.doto-table thead th,
+html.dark div.body table.doto-archive-table thead th,
+html.dark div.body table.doxtr-secops-summary-table thead th,
+html.dark div.body table.NEEDS_TABLE thead th,
+html.dark div.body table.NEEDS_DATATABLES thead th,
+html[data-theme="dark"] div.body table.docutils thead th,
+html[data-theme="dark"] div.body table.doto-table thead th,
+html[data-theme="dark"] div.body table.doto-archive-table thead th,
+html[data-theme="dark"] div.body table.doxtr-secops-summary-table thead th,
+html[data-theme="dark"] div.body table.NEEDS_TABLE thead th,
+html[data-theme="dark"] div.body table.NEEDS_DATATABLES thead th {
+  background-color: rgba(128, 140, 158, 0.10);
   color: #F8FAFC;
   color: var(--dd-text, #F8FAFC);
   -webkit-text-fill-color: #F8FAFC;
@@ -410,14 +513,13 @@ html[data-theme="dark"] a code.literal {
 }
 
 @media (prefers-color-scheme: dark) {
-  body.doxtr-scheme-auto table.docutils thead th,
-  body.doxtr-scheme-auto table.doto-table thead th,
-  body.doxtr-scheme-auto table.doto-archive-table thead th,
-  body.doxtr-scheme-auto table.doxtr-secops-summary-table thead th,
-  body.doxtr-scheme-auto table.NEEDS_TABLE thead th,
-  body.doxtr-scheme-auto table.NEEDS_DATATABLES thead th {
-    background-color: #1E293B;
-    background-color: var(--dd-surface-alt, #1E293B);
+  body.doxtr-scheme-auto div.body table.docutils thead th,
+  body.doxtr-scheme-auto div.body table.doto-table thead th,
+  body.doxtr-scheme-auto div.body table.doto-archive-table thead th,
+  body.doxtr-scheme-auto div.body table.doxtr-secops-summary-table thead th,
+  body.doxtr-scheme-auto div.body table.NEEDS_TABLE thead th,
+  body.doxtr-scheme-auto div.body table.NEEDS_DATATABLES thead th {
+    background-color: rgba(128, 140, 158, 0.10);
     color: #F8FAFC;
     color: var(--dd-text, #F8FAFC);
     -webkit-text-fill-color: #F8FAFC;
@@ -442,13 +544,37 @@ html[data-theme="dark"] a code.literal {
   }
 }
 
-:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto table.docutils thead th,
-:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto table.docutils thead th,
-:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto table.docutils thead th,
-:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto table.docutils thead th,
-:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto table.docutils thead th {
-  background-color: #1E293B;
-  background-color: var(--dd-surface-alt, #1E293B);
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto div.body table.docutils thead th,
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto div.body table.doto-table thead th,
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto div.body table.doto-archive-table thead th,
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto div.body table.doxtr-secops-summary-table thead th,
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto div.body table.NEEDS_TABLE thead th,
+:root[__ibooks_internal_theme*="Night"] body.doxtr-scheme-auto div.body table.NEEDS_DATATABLES thead th,
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto div.body table.docutils thead th,
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto div.body table.doto-table thead th,
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto div.body table.doto-archive-table thead th,
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto div.body table.doxtr-secops-summary-table thead th,
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto div.body table.NEEDS_TABLE thead th,
+:root[__ibooks_internal_theme*="Gray"] body.doxtr-scheme-auto div.body table.NEEDS_DATATABLES thead th,
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto div.body table.docutils thead th,
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto div.body table.doto-table thead th,
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto div.body table.doto-archive-table thead th,
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto div.body table.doxtr-secops-summary-table thead th,
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto div.body table.NEEDS_TABLE thead th,
+:root[__ibooks_internal_theme*="Quiet"] body.doxtr-scheme-auto div.body table.NEEDS_DATATABLES thead th,
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto div.body table.docutils thead th,
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto div.body table.doto-table thead th,
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto div.body table.doto-archive-table thead th,
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto div.body table.doxtr-secops-summary-table thead th,
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto div.body table.NEEDS_TABLE thead th,
+:root[__ibooks_internal_theme*="Dark"] body.doxtr-scheme-auto div.body table.NEEDS_DATATABLES thead th,
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto div.body table.docutils thead th,
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto div.body table.doto-table thead th,
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto div.body table.doto-archive-table thead th,
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto div.body table.doxtr-secops-summary-table thead th,
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto div.body table.NEEDS_TABLE thead th,
+:root[__ibooks_internal_theme*="Black"] body.doxtr-scheme-auto div.body table.NEEDS_DATATABLES thead th {
+  background-color: rgba(128, 140, 158, 0.10);
   color: #F8FAFC;
   color: var(--dd-text, #F8FAFC);
   -webkit-text-fill-color: #F8FAFC;

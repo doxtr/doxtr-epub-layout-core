@@ -459,106 +459,120 @@ def _epub_needs_mode_rules(p: dict[str, str], *, selector_prefix: str = "") -> s
 {_s('table.NEEDS_TABLE.NEEDS_TABLE, table.NEEDS_DATATABLES.NEEDS_DATATABLES')} {{
   width: 100%;
   border-collapse: collapse;
-  background-color: {p['page']};
-  background-color: var(--dd-bg, {p['page']});
-  color: {p['text']};
-  color: var(--dd-text, {p['text']});
+  background-color: transparent;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+}}
+
+{_s('table.NEEDS_TABLE.NEEDS_TABLE th, table.NEEDS_TABLE.NEEDS_TABLE td, table.NEEDS_DATATABLES.NEEDS_DATATABLES th, table.NEEDS_DATATABLES.NEEDS_DATATABLES td')} {{
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+  border-color: rgba(128, 140, 158, 0.32);
+}}
+
+{_s('table.NEEDS_TABLE.NEEDS_TABLE thead th, table.NEEDS_DATATABLES.NEEDS_DATATABLES thead th')} {{
+  background-color: rgba(128, 140, 158, 0.10);
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
 }}
 
 {_s('table.NEEDS_TABLE.NEEDS_TABLE thead th p, table.NEEDS_DATATABLES.NEEDS_DATATABLES thead th p, table.NEEDS_TABLE.NEEDS_TABLE thead th a, table.NEEDS_DATATABLES.NEEDS_DATATABLES thead th a')} {{
   color: inherit;
+  -webkit-text-fill-color: currentColor;
   margin: 0;
-}}
-
-{_s('table.NEEDS_TABLE.NEEDS_TABLE tbody td, table.NEEDS_DATATABLES.NEEDS_DATATABLES tbody td')} {{
-  color: {p['text']};
-  color: var(--dd-text, {p['text']});
-  border-color: {p['border']};
-  border-color: var(--dd-border, {p['border']});
 }}
 
 {_s('table.NEEDS_TABLE.NEEDS_TABLE tbody td p, table.NEEDS_DATATABLES.NEEDS_DATATABLES tbody td p')} {{
   margin: 0;
   color: inherit;
+  -webkit-text-fill-color: currentColor;
 }}
 
-{_s('table.NEEDS_TABLE.NEEDS_TABLE tbody td a, table.NEEDS_DATATABLES.NEEDS_DATATABLES tbody td a')} {{
-  color: {p['link']};
-  color: var(--dd-link, {p['link']});
+{_s('table.NEEDS_TABLE.NEEDS_TABLE tbody td a, table.NEEDS_TABLE.NEEDS_TABLE tbody td a:link, table.NEEDS_TABLE.NEEDS_TABLE tbody td a:visited, table.NEEDS_DATATABLES.NEEDS_DATATABLES tbody td a, table.NEEDS_DATATABLES.NEEDS_DATATABLES tbody td a:link, table.NEEDS_DATATABLES.NEEDS_DATATABLES tbody td a:visited')} {{
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
 }}
 
-{_s('table.NEEDS_TABLE.NEEDS_TABLE > tbody > tr:nth-child(odd), table.NEEDS_DATATABLES.NEEDS_DATATABLES > tbody > tr:nth-child(odd)')} {{
-  background-color: {p['page']};
-  background-color: var(--dd-bg, {p['page']});
-}}
-
-{_s('table.NEEDS_TABLE.NEEDS_TABLE > tbody > tr:nth-child(even), table.NEEDS_DATATABLES.NEEDS_DATATABLES > tbody > tr:nth-child(even)')} {{
-  background-color: {p['surface']};
-  background-color: var(--dd-surface, {p['surface']});
-}}
-
-{_s('table.NEEDS_TABLE.NEEDS_TABLE tr.needs_green, table.NEEDS_DATATABLES.NEEDS_DATATABLES tr.needs_green, table.NEEDS_TABLE.NEEDS_TABLE tr.needs_implemented, table.NEEDS_DATATABLES.NEEDS_DATATABLES tr.needs_implemented')} {{
-  background-color: {p['tint_success']} !important;
-  background-color: var(--dd-tint-success, {p['tint_success']}) !important;
-  color: {p['text']};
-  color: var(--dd-text, {p['text']});
-}}
-
-{_s('table.NEEDS_TABLE.NEEDS_TABLE tr.needs_red, table.NEEDS_DATATABLES.NEEDS_DATATABLES tr.needs_red, table.NEEDS_TABLE.NEEDS_TABLE tr.needs_open, table.NEEDS_DATATABLES.NEEDS_DATATABLES tr.needs_open')} {{
-  background-color: {p['tint_danger']} !important;
-  background-color: var(--dd-tint-danger, {p['tint_danger']}) !important;
-  color: {p['text']};
-  color: var(--dd-text, {p['text']});
-}}
-
-{_s('table.NEEDS_TABLE.NEEDS_TABLE tr.needs_yellow, table.NEEDS_DATATABLES.NEEDS_DATATABLES tr.needs_yellow, table.NEEDS_TABLE.NEEDS_TABLE tr.needs_in_progress, table.NEEDS_DATATABLES.NEEDS_DATATABLES tr.needs_in_progress')} {{
-  background-color: {p['tint_warning']} !important;
-  background-color: var(--dd-tint-warning, {p['tint_warning']}) !important;
-  color: {p['text']};
-  color: var(--dd-text, {p['text']});
-}}
-
-{_s('table.NEEDS_TABLE.NEEDS_TABLE tr.needs_blue, table.NEEDS_DATATABLES.NEEDS_DATATABLES tr.needs_blue')} {{
-  background-color: {p['tint_info']} !important;
-  background-color: var(--dd-tint-info, {p['tint_info']}) !important;
-  color: {p['text']};
-  color: var(--dd-text, {p['text']});
-}}
-
-{_s('table.NEEDS_TABLE.NEEDS_TABLE tr.needs_gray, table.NEEDS_DATATABLES.NEEDS_DATATABLES tr.needs_gray')} {{
-  background-color: {p['surface_alt']} !important;
-  background-color: var(--dd-surface-alt, {p['surface_alt']}) !important;
-  color: {p['text']};
-  color: var(--dd-text, {p['text']});
-}}
-
-{_s('table.need.need.need')} {{
-  background-color: {p['surface']};
-  background-color: var(--dd-surface, {p['surface']});
+{_s('div.body table.NEEDS_TABLE.NEEDS_TABLE tbody td, div.body table.NEEDS_DATATABLES.NEEDS_DATATABLES tbody td')} {{
   color: {p['text']};
   color: var(--dd-text, {p['text']});
   border-color: {p['border']};
   border-color: var(--dd-border, {p['border']});
 }}
 
+{_s('div.body table.NEEDS_TABLE.NEEDS_TABLE tbody td a, div.body table.NEEDS_TABLE.NEEDS_TABLE tbody td a:link, div.body table.NEEDS_TABLE.NEEDS_TABLE tbody td a:visited, div.body table.NEEDS_DATATABLES.NEEDS_DATATABLES tbody td a, div.body table.NEEDS_DATATABLES.NEEDS_DATATABLES tbody td a:link, div.body table.NEEDS_DATATABLES.NEEDS_DATATABLES tbody td a:visited')} {{
+  color: {p['link']};
+  color: var(--dd-link, {p['link']});
+  -webkit-text-fill-color: currentColor;
+}}
+
+{_s('table.NEEDS_TABLE.NEEDS_TABLE > tbody > tr:nth-child(odd), table.NEEDS_DATATABLES.NEEDS_DATATABLES > tbody > tr:nth-child(odd)')} {{
+  background-color: rgba(128, 140, 158, 0.05);
+}}
+
+{_s('table.NEEDS_TABLE.NEEDS_TABLE > tbody > tr:nth-child(even), table.NEEDS_DATATABLES.NEEDS_DATATABLES > tbody > tr:nth-child(even)')} {{
+  background-color: transparent;
+}}
+
+{_s('table.NEEDS_TABLE.NEEDS_TABLE tr.needs_green, table.NEEDS_DATATABLES.NEEDS_DATATABLES tr.needs_green, table.NEEDS_TABLE.NEEDS_TABLE tr.needs_implemented, table.NEEDS_DATATABLES.NEEDS_DATATABLES tr.needs_implemented')} {{
+  background-color: rgba(22, 163, 74, 0.14) !important;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+}}
+
+{_s('table.NEEDS_TABLE.NEEDS_TABLE tr.needs_red, table.NEEDS_DATATABLES.NEEDS_DATATABLES tr.needs_red, table.NEEDS_TABLE.NEEDS_TABLE tr.needs_open, table.NEEDS_DATATABLES.NEEDS_DATATABLES tr.needs_open')} {{
+  background-color: rgba(220, 38, 38, 0.14) !important;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+}}
+
+{_s('table.NEEDS_TABLE.NEEDS_TABLE tr.needs_yellow, table.NEEDS_DATATABLES.NEEDS_DATATABLES tr.needs_yellow, table.NEEDS_TABLE.NEEDS_TABLE tr.needs_in_progress, table.NEEDS_DATATABLES.NEEDS_DATATABLES tr.needs_in_progress')} {{
+  background-color: rgba(217, 119, 6, 0.15) !important;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+}}
+
+{_s('table.NEEDS_TABLE.NEEDS_TABLE tr.needs_blue, table.NEEDS_DATATABLES.NEEDS_DATATABLES tr.needs_blue')} {{
+  background-color: rgba(2, 132, 199, 0.14) !important;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+}}
+
+{_s('table.NEEDS_TABLE.NEEDS_TABLE tr.needs_gray, table.NEEDS_DATATABLES.NEEDS_DATATABLES tr.needs_gray')} {{
+  background-color: rgba(128, 140, 158, 0.12) !important;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+}}
+
+{_s('table.need.need.need')} {{
+  background-color: rgba(128, 140, 158, 0.06);
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+  border-color: rgba(128, 140, 158, 0.35);
+}}
+
 {_s('table.need.need.need > tbody > tr.head')} {{
-  background-color: {p['surface_alt']};
-  background-color: var(--dd-surface-alt, {p['surface_alt']});
+  background-color: rgba(128, 140, 158, 0.12);
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+}}
+
+{_s('table.need.need.need > tbody > tr > td, table.need.need.need a, table.need.need.need a:link, table.need.need.need a:visited')} {{
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+}}
+
+{_s('div.body table.need.need.need > tbody > tr > td')} {{
   color: {p['text']};
   color: var(--dd-text, {p['text']});
 }}
 
-{_s('table.need.need.need > tbody > tr > td')} {{
-  color: {p['text']};
-  color: var(--dd-text, {p['text']});
-}}
-
-{_s('table.need.need.need a')} {{
+{_s('div.body table.need.need.need a, div.body table.need.need.need a:link, div.body table.need.need.need a:visited')} {{
   color: {p['link']};
   color: var(--dd-link, {p['link']});
 }}
 
-{_s('table.need.need.need span.needs_label')} {{
+{_s('div.body table.need.need.need span.needs_label')} {{
   color: {p['text_muted']};
   color: var(--dd-text-muted, {p['text_muted']});
 }}

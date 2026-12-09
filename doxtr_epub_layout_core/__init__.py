@@ -44,7 +44,7 @@ from .tokens import (
     rewrite_epub_pygments_css,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 logger = logging.getLogger(__name__)
 
@@ -337,6 +337,7 @@ def _on_builder_inited(app: Any) -> None:
     app.add_css_file("doxtr-epub-core.css", priority=175)
     if _has_sphinx_needs(app):
         app.add_css_file("doxtr-epub-needs.css", priority=850)
+    app.add_css_file("doxtr-epub-tables.css", priority=875)
 
     spec, light_pal, dark_pal, wcag_level, _, scheme = resolve_epub_palettes(app.config)
     raw_cfg = getattr(app.config, "_raw_config", None) or {}

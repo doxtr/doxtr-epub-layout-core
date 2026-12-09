@@ -277,7 +277,7 @@ def _validate_epub_archive(epub_path: Path) -> dict[str, bytes]:
 
 
 def test_sphinx_epub_build_all_schemes(tmp_path: Path) -> None:
-    assert __version__ == "0.1.0"
+    assert __version__ == "0.1.1"
     for idx, (scheme, embed) in enumerate((("auto", True), ("light", False), ("dark", False))):
         src = tmp_path / f"src_{scheme}_{idx}"
         out = tmp_path / f"out_{scheme}_{idx}"
@@ -1076,3 +1076,44 @@ def test_epub_core_inline_verbatim_single_box_not_span_pre(tmp_path: Path) -> No
     assert re.search(r'__ibooks_internal_theme\*="Night"\]\s+body\.doxtr-scheme-auto\s+code\.literal', core_css)
     for forbidden in ("light-dark(", "color-mix(", ":has("):
         assert forbidden not in core_css
+
+
+def test_epub_table_popup_dark_mode_resilience(tmp_path: Path) -> None:
+    src = tmp_path / "tbl_popup_src"
+    out = tmp_path / "tbl_popup_out"
+    src.mkdir()
+    _write_test_project(src, scheme="auto", embed_fonts=False)
+    app = Sphinx(str(src), str(src), str(out), str(tmp_path / "dt_tbl_popup"), buildername="epub")
+    app.build()
+
+    archive = _validate_epub_archive(out / "sample.epub")
+    assert "_static/doxtr-epub-tables.css" in archive
+
+    core_css = archive["_static/doxtr-epub-core.css"].decode("utf-8")
+    tables_css = archive["_static/doxtr-epub-tables.css"].decode("utf-8")
+    idx_xhtml = archive["index.xhtml"].decode("utf-8")
+    assert idx_xhtml.index("doxtr-epub-core.css") < idx_xhtml.index("doxtr-epub-tables.css")
+
+    for css_blob in (core_css, tables_css):
+        for forbidden in ("light-dark(", "color-mix(", ":has(", ":where("):
+            assert forbidden not in css_blob
+        assert not re.search(r"\]\s+i\s*\]", css_blob)
+        assert "rgba(128, 140, 158," in css_blob
+
+    # No opaque surface backgrounds directly inside table header / zebra row blocks
+    for table_block_re in (
+        r"table\.docutils[^}]*\{([^}]*)\}",
+        r"tbody\s+tr:nth-child\((?:odd|even)\)\s*\{([^}]*)\}",
+    ):
+        for match in re.finditer(table_block_re, core_css + "\n" + tables_css, re.S):
+            body = match.group(1)
+            assert "var(--dd-surface" not in body
+            assert "var(--dd-bg" not in body
+
+    # Unscoped thead th inherits foreground for stripped popups; div.body scopes brand primary
+    assert re.search(
+        r"table\.docutils\s+thead\s+th[^{]*\{[^}]*color:\s*inherit;[^}]*-webkit-text-fill-color:\s*currentColor;",
+        core_css,
+        re.S,
+    )
+    assert re.search(r"div\.body\s+table\.docutils\s+thead\s+th", core_css)
