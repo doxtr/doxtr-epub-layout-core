@@ -277,7 +277,7 @@ def _validate_epub_archive(epub_path: Path) -> dict[str, bytes]:
 
 
 def test_sphinx_epub_build_all_schemes(tmp_path: Path) -> None:
-    assert __version__ == "0.1.1"
+    assert __version__ == "0.2.0"
     for idx, (scheme, embed) in enumerate((("auto", True), ("light", False), ("dark", False))):
         src = tmp_path / f"src_{scheme}_{idx}"
         out = tmp_path / f"out_{scheme}_{idx}"
@@ -1117,3 +1117,61 @@ def test_epub_table_popup_dark_mode_resilience(tmp_path: Path) -> None:
         re.S,
     )
     assert re.search(r"div\.body\s+table\.docutils\s+thead\s+th", core_css)
+
+
+def test_epub_native_image_pairs_dual_containers_and_heuristic_fallback(tmp_path: Path) -> None:
+    from doxtr_theme_core import register_native_image_pair
+
+    src = tmp_path / "src"
+    out = tmp_path / "out"
+    out_imgs = out / "_images"
+    src.mkdir()
+    out_imgs.mkdir(parents=True)
+
+    _make_sample_png(out_imgs / "pie_l.png", bg=(0, 0, 0, 0))
+    _make_sample_png(out_imgs / "pie_d.png", bg=(0, 0, 0, 0))
+    (out_imgs / "dual_l.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg"><path stroke="#000" d="M0 0 L5 5"/></svg>',
+        encoding="utf-8",
+    )
+    (out_imgs / "dual_d.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg"><path stroke="#FFF" d="M0 0 L5 5"/></svg>',
+        encoding="utf-8",
+    )
+    _make_sample_png(out_imgs / "static.png")
+
+    (out / "index.xhtml").write_text(
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<html xmlns="http://www.w3.org/1999/xhtml"><body>\n'
+        '<img src="_images/pie_l.png" alt="pie" />\n'
+        '<div class="doxtr-img-light"><img src="_images/dual_l.svg" alt="dl" /></div>\n'
+        '<div class="doxtr-img-dark"><img src="_images/dual_d.svg" alt="dd" /></div>\n'
+        '<img src="_images/static.png" alt="st" />\n'
+        '</body></html>\n',
+        encoding="utf-8",
+    )
+
+    app = SimpleNamespace(
+        srcdir=str(src),
+        confdir=str(src),
+        outdir=str(out),
+        env=SimpleNamespace(images={}),
+        config=SimpleNamespace(
+            doxtr_epub_dark_images=True,
+            doxtr_epub_dark_image_brightness_threshold=0.65,
+            doxtr_image_exclude_patterns=[],
+        ),
+        _doxtr_epub_optout_imgs=set(),
+    )
+    register_native_image_pair(app, "pie_l.png", "pie_d.png")
+
+    variants = process_epub_theme_images(app, {"page": "#111015", "text": "#F3F1F8"}, scheme="auto")
+    assert variants["pie_l.png"] == "pie_d.png"
+    assert "pie_d.png" not in variants
+    assert "dual_l.svg" not in variants
+    assert variants["static.png"] == "static-dark.png"
+
+    xhtml_out = (out / "index.xhtml").read_text(encoding="utf-8")
+    assert '_images/pie_d.png' in xhtml_out
+    assert '_images/static-dark.png' in xhtml_out
+    assert 'dual_l-dark.svg' not in xhtml_out

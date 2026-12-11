@@ -44,7 +44,7 @@ from .tokens import (
     rewrite_epub_pygments_css,
 )
 
-__version__ = "0.1.1"
+__version__ = "0.2.0"
 
 logger = logging.getLogger(__name__)
 

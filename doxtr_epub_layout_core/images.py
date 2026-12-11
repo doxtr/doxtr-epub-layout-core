@@ -6,8 +6,9 @@ import fnmatch
 import os
 import re
 import shutil
+from html.parser import HTMLParser
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional
 
 from docutils import nodes
 from sphinx.util import logging
@@ -355,6 +356,66 @@ def _adapt_svg_for_dark(svg_text: str, dark_palette: dict[str, str]) -> str:
     return work
 
 
+_XHTML_VOID_TAGS = frozenset(
+    {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+)
+
+
+class _EpubDualContainerScanner(HTMLParser):
+    """Collect ``_images/<name>`` assets nested inside dual-container or opt-out elements."""
+
+    def __init__(self, opt_out_classes: frozenset[str]) -> None:
+        super().__init__(convert_charrefs=True)
+        self._opt_out_classes = opt_out_classes
+        self._stack: list[tuple[str, bool]] = []
+        self._opt_depth = 0
+        self.found: set[str] = set()
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, Optional[str]]]) -> None:
+        tag_low = tag.lower()
+        attr_map = {k.lower(): (v or "") for k, v in attrs}
+        cls_tokens = set(attr_map.get("class", "").split())
+        has_opt = bool(cls_tokens & self._opt_out_classes)
+        if has_opt or self._opt_depth > 0:
+            for attr_name in ("src", "data"):
+                val = attr_map.get(attr_name, "")
+                if "_images/" in val:
+                    tail = val.rsplit("_images/", 1)[1].split("?", 1)[0].split("#", 1)[0]
+                    if tail:
+                        self.found.add(tail)
+        if tag_low not in _XHTML_VOID_TAGS:
+            self._stack.append((tag_low, has_opt))
+            if has_opt:
+                self._opt_depth += 1
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, Optional[str]]]) -> None:
+        attr_map = {k.lower(): (v or "") for k, v in attrs}
+        cls_tokens = set(attr_map.get("class", "").split())
+        if self._opt_depth > 0 or bool(cls_tokens & self._opt_out_classes):
+            for attr_name in ("src", "data"):
+                val = attr_map.get(attr_name, "")
+                if "_images/" in val:
+                    tail = val.rsplit("_images/", 1)[1].split("?", 1)[0].split("#", 1)[0]
+                    if tail:
+                        self.found.add(tail)
+
+    def handle_endtag(self, tag: str) -> None:
+        tag_low = tag.lower()
+        while self._stack:
+            popped_tag, had_opt = self._stack.pop()
+            if had_opt:
+                self._opt_depth = max(0, self._opt_depth - 1)
+            if popped_tag == tag_low:
+                break
+
+
+def _discover_dual_container_images(outdir: Path) -> set[str]:
+    scanner = _EpubDualContainerScanner(_OPT_OUT_CLASSES)
+    for xhtml_path in sorted(outdir.rglob("*.xhtml")):
+        scanner.feed(xhtml_path.read_text(encoding="utf-8", errors="ignore"))
+    return scanner.found
+
+
 def collect_epub_image_opt_outs(app: Any, doctree: Any) -> None:
     """Record filenames of image nodes carrying opt-out classes during doctree-resolved."""
     optouts: set[str] = getattr(app, "_doxtr_epub_optout_imgs", set())
@@ -528,6 +589,19 @@ def process_epub_theme_images(
             for item in getattr(env, env_attr, None) or ():
                 if item:
                     optouts.add(Path(str(item)).name)
+    optouts.update(_discover_dual_container_images(outdir))
+
+    raw_native_pairs = getattr(env, "_doxtr_native_image_pairs", None) or {} if env is not None else {}
+    native_pairs: dict[str, str] = {
+        Path(str(k)).name: Path(str(v)).name for k, v in raw_native_pairs.items() if k and v
+    }
+    native_pair_targets = set(native_pairs.values())
+    native_files: set[str] = (
+        {Path(str(u)).name for u in (getattr(env, "_doxtr_native_image_files", None) or ()) if u}
+        if env is not None
+        else set()
+    )
+
     patterns = list(getattr(app.config, "doxtr_image_exclude_patterns", ()) or ())
     threshold = float(getattr(app.config, "doxtr_epub_dark_image_brightness_threshold", 0.65) or 0.65)
     dark_bg = str(dark_palette.get("page", "#1A1721"))
@@ -546,6 +620,13 @@ def process_epub_theme_images(
         if role == "dark":
             continue
         if _is_excluded(img_path.name, optouts, patterns):
+            continue
+
+        paired_dark = native_pairs.get(img_path.name)
+        if paired_dark and (images_dir / paired_dark).is_file():
+            variants[img_path.name] = paired_dark
+            continue
+        if img_path.name in native_pair_targets or img_path.name in native_files:
             continue
 
         native_cand = next(
