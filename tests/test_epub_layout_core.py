@@ -277,7 +277,7 @@ def _validate_epub_archive(epub_path: Path) -> dict[str, bytes]:
 
 
 def test_sphinx_epub_build_all_schemes(tmp_path: Path) -> None:
-    assert __version__ == "0.2.0"
+    assert __version__ == "0.2.1"
     for idx, (scheme, embed) in enumerate((("auto", True), ("light", False), ("dark", False))):
         src = tmp_path / f"src_{scheme}_{idx}"
         out = tmp_path / f"out_{scheme}_{idx}"
@@ -1175,3 +1175,29 @@ def test_epub_native_image_pairs_dual_containers_and_heuristic_fallback(tmp_path
     assert '_images/pie_d.png' in xhtml_out
     assert '_images/static-dark.png' in xhtml_out
     assert 'dual_l-dark.svg' not in xhtml_out
+
+
+def test_epub_svg_object_color_scheme_transparency_rule(tmp_path: Path) -> None:
+    """EPUB CSS pins light color-scheme on SVG <object> without CSS4 case flags."""
+    src = tmp_path / "epub_obj_cs_src"
+    out = tmp_path / "epub_obj_cs_out"
+    src.mkdir()
+    _write_test_project(src, scheme="auto", embed_fonts=False)
+
+    app = Sphinx(str(src), str(src), str(out), str(tmp_path / "dt_obj_cs"), buildername="epub")
+    app.build()
+
+    archive = _validate_epub_archive(out / "sample.epub")
+    core_css = archive["_static/doxtr-epub-core.css"].decode("utf-8")
+
+    match = re.search(
+        r'object\[type="image/svg\+xml"\],\s*object\[data\$="\.svg"\]\s*\{([^}]*)\}',
+        core_css,
+        re.S,
+    )
+    assert match is not None
+    body = match.group(1)
+    assert "color-scheme: light;" in body
+    assert "background-color: transparent;" in body
+    assert not re.search(r"\]\s+i\s*\]", core_css)
+

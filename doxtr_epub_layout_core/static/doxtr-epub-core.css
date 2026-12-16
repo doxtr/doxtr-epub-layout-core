@@ -632,6 +632,15 @@ object[type="image/svg+xml"] {
   height: auto;
 }
 
+/* Match the default normal (light) color-scheme of embedded SVG documents so
+   WebKit/Chromium EPUB readers keep a transparent canvas in dark mode instead
+   of filling <object> with an opaque white Canvas backdrop. */
+object[type="image/svg+xml"],
+object[data$=".svg"] {
+  color-scheme: light;
+  background-color: transparent;
+}
+
 /* Full-screen EPUB cover and Part divider pages */
 div.epub-cover {
   text-align: center;
